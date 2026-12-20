@@ -8,8 +8,7 @@ export type NavLink = {
 export const primaryNav: NavLink[] = [
   { label: "Products", to: "/products" },
   { label: "About", to: "/about" },
-  { label: "Operation", to: "/operation" },
-  { label: "Overseas", to: "/overseas" },
+  { label: "Capabilities", to: "/capabilities" },
   { label: "Contact", to: "/contact" },
 ];
 

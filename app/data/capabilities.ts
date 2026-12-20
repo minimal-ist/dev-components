@@ -82,23 +82,6 @@ export const capabilities: Capability[] = [
   },
 ];
 
-export const qualityControl = {
-  summary:
-    "Dimensions are verified in house against certified instruments, on the line and at dispatch.",
-  instruments: [
-    "Certified digital verniers",
-    "Micrometers",
-    "Surface plates and gauges",
-    "Dedicated assembly and tool rooms",
-  ],
-  practices: [
-    "On-spot sampling during production",
-    "Dimension verification against certified instruments",
-    "Periodic tool grinding and maintenance",
-    "Water resistant packing before dispatch",
-  ],
-};
-
 export const whyDev = [
   {
     title: "Volume buys the price down",

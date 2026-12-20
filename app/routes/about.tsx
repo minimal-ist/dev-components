@@ -133,7 +133,7 @@ export default function About() {
       </Section>
 
       {/* Light between two dark bands: mission/vision/values above is navy,
-          the pledge below is the accent band. */}
+          the Why Choose Us band below is the accent band. */}
       <TestimonialsSection />
 
       <WhyDevSection />
@@ -143,10 +143,9 @@ export default function About() {
           <SectionHeader
             eyebrow="3 manufacturing facilities"
             title="Where we are located"
-            lede="A registered office in Padmanabha Nagar and three factories across Bangalore."
           />
 
-          <ul className="mt-12 grid gap-px bg-steel-300 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-px bg-steel-300 sm:grid-cols-2 lg:grid-cols-3">
             {company.addresses.map((address, index) => (
               <Reveal key={address.label} index={index} className="flex">
                 <li className="flex w-full flex-col gap-3 bg-sheet-raised p-6">
