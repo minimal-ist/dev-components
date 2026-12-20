@@ -198,7 +198,25 @@ export const company = {
   whatsappHref: "https://wa.me/919945671218",
   email: "info@devcomponents.in",
   emailHref: "mailto:info@devcomponents.in",
+  /** Managing director's direct line and address, added 20 Dec 2026. */
+  phoneMd: "+91 91480 69171",
+  phoneMdHref: "tel:+919148069171",
+  emailMd: "md@devcomponents.in",
+  emailMdHref: "mailto:md@devcomponents.in",
+  /** "Book a factory tour" opens a pre-addressed email. */
+  tourHref:
+    "mailto:md@devcomponents.in?subject=" +
+    encodeURIComponent("Factory tour request") +
+    "&body=" +
+    encodeURIComponent(
+      "Hello,\n\nI would like to book a factory tour.\n\nName:\nCompany:\nPreferred date:\nNumber of visitors:\n",
+    ),
 
+  /**
+   * Client brief of 20 December 2026: a registered office and two units.
+   * Unit 2 is written as the client supplied it (the site/village name is
+   * spelled two ways in the brief — kept as written).
+   */
   addresses: [
     {
       label: "Registered office",
@@ -209,7 +227,7 @@ export const company = {
       ],
     },
     {
-      label: "Factory 1",
+      label: "Unit 1",
       lines: [
         "1/400, Hoody, Near ABT Godown",
         "Mahadevpura, Whitefield Road",
@@ -217,37 +235,44 @@ export const company = {
       ],
     },
     {
-      label: "Factory 2",
+      label: "Unit 2",
       lines: [
-        "Site 29, Sy 7/2, Kachohalli Industrial Area",
-        "Magadi Main Road, Vishwaneedam Post",
-        "Bangalore – 560091",
-      ],
-    },
-    {
-      label: "Factory 3",
-      lines: [
-        "Site 30, Sy 7/2, Kachohalli Industrial Area",
-        "Magadi Main Road, Vishwaneedam Post",
-        "Bangalore – 560091",
+        "Survey no.68, Chennanhalli, Site No.6,",
+        "Magadi Main Rd, Channenahalli,",
+        "Karnataka 562130",
       ],
     },
   ],
 
   /** Primary address used in the footer and structured data. */
-  primaryAddress: {
-    street: "Site 29, Sy 7/2, Kachohalli Industrial Area, Magadi Main Road",
-    locality: "Vishwaneedam Post",
+primaryAddress: {
+    street: "Survey no.68, Site No.6, Magadi Main Road",
+    locality: "Chennanhalli",
     region: "Karnataka",
-    postalCode: "560091",
+    postalCode: "562130",
     country: "IN",
-    city: "Bangalore",
+    city: "Channenahalli",
   },
+
+  /** Main address as one line, used for the contact-page map. */
+  mapQuery:
+    "Survey no.68, Chennanhalli, Site No.6, Magadi Main Rd, Channenahalli, Karnataka 562130",
+  mapEmbedHref:
+    "https://www.google.com/maps?q=" +
+    encodeURIComponent(
+      "Survey no.68, Chennanhalli, Site No.6, Magadi Main Rd, Channenahalli, Karnataka 562130",
+    ) +
+    "&output=embed",
+  mapHref:
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(
+      "Survey no.68, Chennanhalli, Site No.6, Magadi Main Rd, Channenahalli, Karnataka 562130",
+    ),
 
   social: [
     {
       name: "LinkedIn",
-      href: "https://www.linkedin.com/in/DevStampingLaminations/",
+      href: "https://www.linkedin.com/company/stampinglaminations",
     },
     {
       name: "YouTube",
@@ -259,46 +284,7 @@ export const company = {
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/devstampinglaminatons/",
-    },
-  ],
-
-  export: {
-    summary:
-      "Dev Components products are exported beyond Indian frontiers, including to the USA and European countries, with an expanding footprint in international markets.",
-    directMarkets: ["USA", "European countries"],
-    partnerNetwork: {
-      partner: "Kawarin Enterprises",
-      markets: [
-        "Batam",
-        "India",
-        "Pakistan",
-        "Sri Lanka",
-        "Myanmar",
-        "Australia",
-        "Brazil",
-        "Egypt",
-        "Malaysia",
-      ],
-    },
-  },
-
-  pledge: [
-    {
-      title: "Preference and consistency",
-      body: "Meet the expectations of every stakeholder, every time.",
-    },
-    {
-      title: "Product safety and full compliance",
-      body: "Transparent working principles across the whole operation.",
-    },
-    {
-      title: "Zero defects and zero waste",
-      body: "The competitive advantage is built here, not in the price list.",
-    },
-    {
-      title: "Everybody's commitment",
-      body: "Engage every participant in the value chain.",
+      href: "https://www.instagram.com/devstampinglaminations/",
     },
   ],
 } as const;

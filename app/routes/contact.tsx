@@ -1,5 +1,6 @@
 import { Mail, MessageCircle, Phone } from "lucide-react";
 
+import { ButtonLink } from "~/components/ui/Button";
 import { EnquiryForm } from "~/components/contact/EnquiryForm";
 import { Container } from "~/components/ui/Container";
 import { PageHero } from "~/components/ui/PageHero";
@@ -12,7 +13,7 @@ export function meta() {
   return buildMeta({
     title: "Contact — Request a Quote | Dev Components, Bangalore",
     description:
-      "Send a drawing, grade and volume for a quote on electrical stampings and laminations. Registered office and three factories in Bangalore. Call +91 99456 71218.",
+      "Send a drawing, grade and volume for a quote on electrical stampings and laminations. Registered office and two manufacturing units near Bangalore. Call +91 99456 71218.",
     path: "/contact",
   });
 }
@@ -45,6 +46,13 @@ export default function Contact() {
                     {company.phone}
                   </a>
                   <a
+                    href={company.phoneMdHref}
+                    className="flex min-h-12 items-center gap-3 accent-fill px-5 text-sm font-semibold text-on-accent transition-[filter] hover:brightness-95"
+                  >
+                    <Phone className="size-4" aria-hidden="true" />
+                    {company.phoneMd}
+                  </a>
+                  <a
                     href={company.whatsappHref}
                     target="_blank"
                     rel="noreferrer noopener"
@@ -60,7 +68,47 @@ export default function Contact() {
                     <Mail className="size-4" aria-hidden="true" />
                     {company.email}
                   </a>
+                  <a
+                    href={company.emailMdHref}
+                    className="flex min-h-12 items-center gap-3 border border-steel-400 px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+                  >
+                    <Mail className="size-4" aria-hidden="true" />
+                    {company.emailMd}
+                  </a>
                 </div>
+                <ButtonLink
+                  to={company.tourHref}
+                  variant="outline"
+                  className="mt-6 w-full"
+                >
+                  Book a factory tour
+                </ButtonLink>
+              </div>
+
+              <div className="mt-8">
+                <p className="eyebrow mb-4 text-steel-500">Main address</p>
+                <address className="text-sm leading-relaxed text-steel-700 not-italic">
+                  {company.addresses[2].lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+                <iframe
+                  title="Map to Dev Components, Unit 2"
+                  src={company.mapEmbedHref}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="mt-4 aspect-4/3 w-full border border-steel-300"
+                />
+                <a
+                  href={company.mapHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent-ink underline underline-offset-4"
+                >
+                  Open in Google Maps
+                </a>
               </div>
 
               <div className="mt-8">
@@ -88,7 +136,7 @@ export default function Contact() {
       <Section tone="raised">
         <Container>
           <p className="eyebrow text-steel-500">3 manufacturing facilities</p>
-          <ul className="mt-8 grid gap-px bg-steel-300 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-px bg-steel-300 sm:grid-cols-2 lg:grid-cols-3">
             {company.addresses.map((address, index) => (
               <Reveal key={address.label} index={index} className="flex">
                 <li className="flex w-full flex-col gap-3 bg-sheet-raised p-6">
